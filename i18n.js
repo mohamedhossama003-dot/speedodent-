@@ -46,6 +46,24 @@
         'hero.cta1':       'Explore Products',
         'hero.cta2':       'Contact Us',
 
+        /* chat widget */
+        'chat.open':       'Open chat',
+        'chat.panel':      'Chat with support',
+        'chat.sub':        'Typically replies instantly',
+        'chat.clear':      'Clear conversation',
+        'chat.close':      'Close chat',
+        'chat.wa':         'Chat on WhatsApp',
+        'chat.hint':       'Enter to send · Shift+Enter for a new line',
+        'chat.send':       'Send',
+        'chat.message':    'Message',
+        'chat.typing':     'typing…',
+        'chat.noKeyTitle': 'Chat is not available right now.',
+        'chat.noKeyBody':  'Please send us a message on {wa} using the “Order” button or the contact page, and we’ll reply shortly.',
+        'chat.waName':     'WhatsApp',
+        'chat.waHandoff':  '[shared on WhatsApp]',
+        'chat.waTopic':    'Hello, I’m interested in {topic}. Could you tell me more?',
+        'chat.waGeneral':  'Hello, I have a question from the Speedo Dent website.',
+
         /* products */
         'products.title':  'Our Products',
         'products.more':   'Discover More',
@@ -1296,6 +1314,24 @@
         'hero.lead':       'اختيارك لأجود جودة وتفاصيل مصممة باحتراف',
         'hero.cta1':       'استكشف المنتجات',
         'hero.cta2':       'تواصل معنا',
+
+        /* chat widget */
+        'chat.open':       'افتح الشات',
+        'chat.panel':      'محادثة مع الدعم',
+        'chat.sub':        'بيردوا على طول غالبًا',
+        'chat.clear':      'مسح المحادثة',
+        'chat.close':      'إغلاق الشات',
+        'chat.wa':         'دردش على واتساب',
+        'chat.hint':       'Enter للإرسال · Shift+Enter لسطر جديد',
+        'chat.send':       'إرسال',
+        'chat.message':    'رسالتك',
+        'chat.typing':     'بيكتب…',
+        'chat.noKeyTitle': 'الشات مش متاح دلوقتي.',
+        'chat.noKeyBody':  'ابعت لنا رسالة على {wa} من زرار «اطلب» أو صفحة «تواصل معنا» وهنرد عليك.',
+        'chat.waName':     'واتساب',
+        'chat.waHandoff':  '[تمت المشاركة على واتساب]',
+        'chat.waTopic':    'مرحباً، أنا مهتم بـ {topic}. ممكن تفاصيل أكثر؟',
+        'chat.waGeneral':  'مرحباً، عندي استفسار من موقع Speedo Dent.',
 
         /* products */
         'products.title':  'منتجاتنا',

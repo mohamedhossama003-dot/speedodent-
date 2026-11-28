@@ -31,10 +31,10 @@ window.CONFIG = {
   WELCOME_EN: "Hello 👋 I'm the speedo chat assistant. How can I help you today?",
 
   CHIPS: [
-    { label: 'المنتجات',  text: 'عايز أعرف المنتجات المتاحة' },
-    { label: 'الأسعار',    text: 'أسعار المنتجات كام؟' },
-    { label: 'الشحن',      text: 'الشحن بياخد قد إيه وبكام؟' },
-    { label: 'تواصل معنا', text: 'عايز أتواصل معكم' }
+    { label: 'المنتجات',  labelEn: 'Products',  text: 'عايز أعرف المنتجات المتاحة', textEn: 'I want to know what products are available' },
+    { label: 'الأسعار',    labelEn: 'Prices',    text: 'أسعار المنتجات كام؟',          textEn: 'How much are the products?' },
+    { label: 'الشحن',      labelEn: 'Shipping',  text: 'الشحن بياخد قد إيه وبكام؟',    textEn: 'How long does shipping take and how much is it?' },
+    { label: 'تواصل معنا', labelEn: 'Contact us', text: 'عايز أتواصل معكم',            textEn: 'I want to contact you' }
   ],
 
   HISTORY_LIMIT: 10,                   // messages kept for context

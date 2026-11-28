@@ -6,26 +6,30 @@
    which is loaded just before this file.
    ============================================================ */
 
+/* small helpers: keep every injected UI string in the active language */
+const ct = k => (window.SD && typeof window.SD.t === 'function') ? window.SD.t(k) : k;
+const isAr = () => !!(window.SD && window.SD.lang === 'ar') || document.documentElement.lang === 'ar';
+
 /* the launcher + panel markup, injected so both pages share it */
 (function () {
   document.body.insertAdjacentHTML('beforeend', `
-<button class="dc-launcher" id="dcLauncher" aria-label="Open chat" aria-expanded="false">
+<button class="dc-launcher" id="dcLauncher" aria-label="${ct('chat.open')}" aria-expanded="false">
   <span class="dc-pulse"></span>
   <span class="dc-dot" id="dcDot"></span>
-  <img src="logo-mark-96.png" alt="" width="36" height="36">
+  <img src="logo-mark-96.png" alt="" width="96" height="96">
 </button>
 
-<section class="dc-panel" id="dcPanel" role="dialog" aria-modal="false" aria-label="Chat with support">
+<section class="dc-panel" id="dcPanel" role="dialog" aria-modal="false" aria-label="${ct('chat.panel')}">
   <header class="dc-head">
-    <div class="dc-avatar" aria-hidden="true"><img src="logo-mark-96.png" alt="" width="28" height="28"></div>
+    <div class="dc-avatar" aria-hidden="true"><img src="logo-mark-96.png" alt="" width="96" height="96"></div>
     <div class="dc-head-txt">
       <p class="dc-title" id="dcTitle">speedo chat</p>
-      <p class="dc-sub" id="dcSub">Typically replies instantly</p>
+      <p class="dc-sub" id="dcSub">${ct('chat.sub')}</p>
     </div>
-    <button class="dc-head-btn" id="dcClear" title="Clear conversation" aria-label="Clear conversation">
+    <button class="dc-head-btn" id="dcClear" title="${ct('chat.clear')}" aria-label="${ct('chat.clear')}">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7Zm3-3h6l1 2H8l1-2Zm-4 2h14v2H5V6Z"/></svg>
     </button>
-    <button class="dc-head-btn" id="dcClose" title="Close" aria-label="Close chat">
+    <button class="dc-head-btn" id="dcClose" title="${ct('chat.close')}" aria-label="${ct('chat.close')}">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 10.6 5.3-5.3 1.4 1.4-5.3 5.3 5.3 5.3-1.4 1.4-5.3-5.3-5.3 5.3-1.4-1.4 5.3-5.3-5.3-5.3 1.4-1.4 5.3 5.3Z"/></svg>
     </button>
   </header>
@@ -36,14 +40,14 @@
 
   <a class="dc-wa dc-hidden" id="dcWa" target="_blank" rel="noopener noreferrer">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.4A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.3-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.6.1a6.7 6.7 0 0 1-3.3-2.8c-.2-.4.2-.4.6-1.2.1-.1 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4 6 6 0 0 0 1.9.3 3.2 3.2 0 0 0 2.1-1.4 2.6 2.6 0 0 0 .2-1.5c-.1-.1-.2-.2-.5-.3Z"/></svg>
-    <span>Chat on WhatsApp</span>
+    <span>${ct('chat.wa')}</span>
   </a>
 
-  <p class="dc-hint">Enter to send · Shift+Enter for a new line</p>
+  <p class="dc-hint">${ct('chat.hint')}</p>
 
   <form class="dc-form" id="dcForm">
-    <textarea class="dc-input" id="dcInput" rows="1" placeholder="اكتب رسالتك... / Type your message..." aria-label="Message"></textarea>
-    <button class="dc-send" id="dcSend" type="submit" aria-label="Send">
+    <textarea class="dc-input" id="dcInput" rows="1" placeholder="اكتب رسالتك... / Type your message..." aria-label="${ct('chat.message')}"></textarea>
+    <button class="dc-send" id="dcSend" type="submit" aria-label="${ct('chat.send')}">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 20.4 21 12 3.4 3.6 3.4 10l12.6 2-12.6 2v6.4Z"/></svg>
     </button>
   </form>
@@ -64,7 +68,8 @@ const $ = id => document.getElementById(id);
 const el = {
   launcher:$('dcLauncher'), panel:$('dcPanel'), body:$('dcBody'), form:$('dcForm'),
   input:$('dcInput'), send:$('dcSend'), clear:$('dcClear'), close:$('dcClose'),
-  chips:$('dcChips'), wa:$('dcWa'), dot:$('dcDot'), sub:$('dcSub')
+  chips:$('dcChips'), wa:$('dcWa'), dot:$('dcDot'), sub:$('dcSub'),
+  hint:document.querySelector('.dc-hint'), waText:document.querySelector('.dc-wa span')
 };
 
 const hasKey = () => CONFIG.API_KEY && CONFIG.API_KEY.length > 20 && !CONFIG.API_KEY.startsWith('PASTE_');
@@ -109,17 +114,20 @@ function buildChips(){
   el.chips.innerHTML = '';
   CONFIG.CHIPS.forEach(c => {
     const b = document.createElement('button');
-    b.type = 'button'; b.className = 'dc-chip'; b.textContent = c.label;
-    b.addEventListener('click', () => { el.chips.classList.add('dc-hidden'); send(c.text); });
+    b.type = 'button'; b.className = 'dc-chip';
+    b.textContent = isAr() ? c.label : (c.labelEn || c.label);
+    const prompt = isAr() ? c.text : (c.textEn || c.text);
+    b.addEventListener('click', () => { el.chips.classList.add('dc-hidden'); send(prompt); });
     el.chips.appendChild(b);
   });
 }
 
 function waLink(topic){
   const msg = topic
-    ? 'مرحباً، أنا مهتم بـ ' + topic + '. ممكن تفاصيل أكثر؟'
-    : 'مرحباً، عندي استفسار من موقع speedo chat.';
-  return 'https://wa.me/' + CONFIG.STORE.whatsapp + '?text=' + encodeURIComponent(msg);
+    ? ct('chat.waTopic').replace('{topic}', topic)
+    : ct('chat.waGeneral');
+  const digits = String((CONFIG.STORE && CONFIG.STORE.whatsapp) || '').replace(/\D/g, '');
+  return 'https://wa.me/' + digits + '?text=' + encodeURIComponent(msg);
 }
 
 function showWa(topic){
@@ -130,7 +138,7 @@ function showWa(topic){
 function renderAll(){
   el.body.innerHTML = '';
   if (!history.length){
-    addMsg('bot', /[\u0600-\u06FF]/.test(navigator.language) ? CONFIG.WELCOME_AR : CONFIG.WELCOME_EN);
+    addMsg('bot', isAr() ? CONFIG.WELCOME_AR : CONFIG.WELCOME_EN);
     el.chips.classList.remove('dc-hidden');
     buildChips();
   } else {
@@ -163,7 +171,7 @@ function guessTopic(){
 
   // 1) a named product
   for (const p of CATALOG){
-    if (p.ar2.some(k => text.includes(k.toLowerCase()))) return p.ar;
+    if (p.ar2.some(k => text.includes(k.toLowerCase()))) return isAr() ? p.ar : p.en;
   }
   // 2) otherwise a short, readable slice of what they typed
   const clean = (last.text || '').replace(/\s+/g, ' ').trim();
@@ -273,18 +281,22 @@ async function send(text){
   if (hasIntent(msg)) showWa(guessTopic());
 
   if (!hasKey()){
+    const digits = String((CONFIG.STORE && CONFIG.STORE.whatsapp) || '').replace(/\D/g, '');
+    const wa = digits
+      ? '<a href="https://wa.me/' + digits + '" target="_blank" rel="noopener noreferrer">' + ct('chat.waName') + '</a>'
+      : ct('chat.waName');
     const tip = document.createElement('div');
     tip.className = 'dc-msg dc-bot dc-err';
-    tip.dir = 'rtl';
-    tip.innerHTML = '<p>⚠️ <b>Chatbot not configured yet.</b></p>' +
-      '<p>Open the file in a text editor, find <code>API_KEY</code> at the top of the script and paste your free Gemini key from <b>aistudio.google.com/apikey</b>.</p>';
+    tip.dir = isAr() ? 'rtl' : 'ltr';
+    tip.innerHTML = '<p>⚠️ <b>' + ct('chat.noKeyTitle') + '</b></p>' +
+      '<p>' + ct('chat.noKeyBody').replace('{wa}', wa) + '</p>';
     el.body.appendChild(tip); scroll();
     return;
   }
 
   busy = true;
   el.send.disabled = true;
-  el.sub.textContent = 'typing…';
+  el.sub.textContent = ct('chat.typing');
   const typing = showTyping();
 
   try {
@@ -302,7 +314,7 @@ async function send(text){
   } finally {
     busy = false;
     el.send.disabled = false;
-    el.sub.textContent = 'Typically replies instantly';
+    el.sub.textContent = ct('chat.sub');
     autosize();
   }
 }
@@ -342,8 +354,25 @@ el.input.addEventListener('keydown', e => {
 el.input.addEventListener('input', autosize);
 
 el.wa.addEventListener('click', () => {
-  history.push({ role:'user', text:'[shared on WhatsApp]' });
+  history.push({ role:'user', text: ct('chat.waHandoff') });
   save();
+});
+
+/* keep injected widget strings in sync with the EN / ع switch */
+document.addEventListener('sd:langchange', function () {
+  el.launcher.setAttribute('aria-label', ct('chat.open'));
+  el.panel.setAttribute('aria-label', ct('chat.panel'));
+  el.sub.textContent = ct('chat.sub');
+  el.clear.title = ct('chat.clear');
+  el.clear.setAttribute('aria-label', ct('chat.clear'));
+  el.close.title = ct('chat.close');
+  el.close.setAttribute('aria-label', ct('chat.close'));
+  el.waText.textContent = ct('chat.wa');
+  el.hint.textContent = ct('chat.hint');
+  el.send.setAttribute('aria-label', ct('chat.send'));
+  el.input.setAttribute('aria-label', ct('chat.message'));
+  if (!busy) renderAll();
+  buildChips();
 });
 
 renderAll();
