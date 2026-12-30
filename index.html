@@ -38,7 +38,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=20261128a">
+    <link rel="stylesheet" href="styles.css?v=20261228a">
     <link rel="stylesheet" href="chat-widget.css?v=20261128a">
 
     <!-- Products are hidden until the visitor opens them (see styles.css).
@@ -2903,17 +2903,27 @@
                         </div>
                     </div>
                 </div>
-                <div class="product-card" data-category="endodontics" data-keywords="endodontics endodontic endo manual file rotary file paper point gutta percha gates glidden pessoa reamer sealer accessory vitality tester medication irrigation barbed broach regenerative cement spreader plugger bur paste carrier endomotor apex locator handpiece obturation map system root canal endo consumables consumable instrument instruments equipment miscellaneous accessories">
-                    <div class="product-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8.6 3h6.8"/><path d="M9.6 3v7.4a2.4 2.4 0 0 0 4.8 0V3"/><path d="M12 12.8V19M8 20.4a4 4 0 0 0 8 0v-3.6"/></svg></div>
-                    <h3 data-i18n="p.endodontics.t">Endodontics</h3>
-                    <p data-i18n="p.endodontics.d">Manual and rotary files, gutta percha, sealers, endo motors, apex locators, irrigation and obturation systems.</p>
-                    <span class="price" data-i18n="products.more">Discover More</span>
+                <div class="product-card endo-card" data-category="endodontics" data-keywords="endodontics endodontic endo manual file rotary file paper point gutta percha gates glidden pessoa reamer sealer accessory vitality tester medication irrigation barbed broach regenerative cement spreader plugger bur paste carrier endomotor apex locator handpiece obturation map system root canal endo consumables consumable instrument instruments equipment miscellaneous accessories">
+                    <div class="endo-hero">
+                        <div class="endo-hero-bg" id="endoHeroBg" data-hero-cat="endodontics" aria-hidden="true"></div>
+                        <div class="endo-hero-content">
+                            <div class="product-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8.6 3h6.8"/><path d="M9.6 3v7.4a2.4 2.4 0 0 0 4.8 0V3"/><path d="M12 12.8V19M8 20.4a4 4 0 0 0 8 0v-3.6"/></svg></div>
+                            <h3 data-i18n="p.endodontics.t">Endodontics</h3>
+                            <p data-i18n="p.endodontics.d">Manual and rotary files, gutta percha, sealers, endo motors, apex locators, irrigation and obturation systems.</p>
+                            <span class="price" data-i18n="products.more">Discover More</span>
+                        </div>
+                    </div>
                 </div>
-                <div class="product-card" data-category="orthodontics" data-keywords="orthodontics orthodontic ortho bracket system adhesive wire expansion screw band elastic o-tie ligature button cleat buccal tube cheek retractor alginate holder seater plier cutter force gauge braces consumables consumable instrument instruments equipment miscellaneous accessories">
-                    <div class="product-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.4 10.6h17.2"/><path d="M5.6 6.4v3.4a2 2 0 0 0 4 0V6.4"/><path d="M14.4 6.4v3.4a2 2 0 0 0 4 0V6.4"/><path d="M12 10.2v9.6"/></svg></div>
-                    <h3 data-i18n="p.orthodontics.t">Orthodontics</h3>
-                    <p data-i18n="p.orthodontics.d">Bracket systems, wires, bands, adhesives, buccal tubes, elastics and orthodontic pliers.</p>
-                    <span class="price" data-i18n="products.more">Discover More</span>
+                <div class="product-card ortho-card" data-category="orthodontics" data-keywords="orthodontics orthodontic ortho bracket system adhesive wire expansion screw band elastic o-tie ligature button cleat buccal tube cheek retractor alginate holder seater plier cutter force gauge braces consumables consumable instrument instruments equipment miscellaneous accessories">
+                    <div class="endo-hero">
+                        <div class="endo-hero-bg" data-hero-cat="orthodontics" aria-hidden="true"></div>
+                        <div class="endo-hero-content">
+                            <div class="product-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.4 10.6h17.2"/><path d="M5.6 6.4v3.4a2 2 0 0 0 4 0V6.4"/><path d="M14.4 6.4v3.4a2 2 0 0 0 4 0V6.4"/><path d="M12 10.2v9.6"/></svg></div>
+                            <h3 data-i18n="p.orthodontics.t">Orthodontics</h3>
+                            <p data-i18n="p.orthodontics.d">Bracket systems, wires, bands, adhesives, buccal tubes, elastics and orthodontic pliers.</p>
+                            <span class="price" data-i18n="products.more">Discover More</span>
+                        </div>
+                    </div>
                 </div>
                 <div class="product-card" data-category="implant" data-keywords="implant implants dental prosthetic part surgical kit bur drill ultrasonic surgery micro-motor implantology fixture consumables consumable instrument instruments equipment miscellaneous accessories">
                     <div class="product-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8c2.6 0 4.6 1.9 4.6 4.4 0 2.1-1.3 3.3-2.1 4.3-.7.9-1.1 1.5-1.1 2.6H10.6c0-1.1-.4-1.7-1.1-2.6-.8-1-2.1-2.2-2.1-4.3 0-2.5 2-4.4 4.6-4.4z"/><path d="M10.1 15.4h3.8M10.4 18.1h3.2M11.1 20.8h1.8"/></svg></div>
@@ -2949,7 +2959,7 @@
     <footer>
         <div class="pay-foot" id="payFoot"></div>
         <div class="social-foot" id="socialFoot"></div>
-        <p data-i18n="footer.rights">© 2025 Speedo Dent - All rights reserved</p>
+        <p data-i18n="footer.rights">© 2026 Speedo Dent - All rights reserved</p>
     </footer>
 
 
@@ -2969,13 +2979,17 @@
          store-config.js : Gemini API key + store details   (edit here)
          site.js         : nav + Ways to Pay + Follow Us (both pages)
          home.js         : hero, search, categories, filtering (index only)
+         catalog-data.js : product data for the six remaining categories
+         catalog.js      : renders that data into the category cards
          chat-widget.js  : injects its own markup, then the chat logic
          ============================================================ -->
-    <script src="store-config.js?v=20261128a" defer></script>
-    <script src="i18n.js?v=20261128a" defer></script>
-    <script src="site.js?v=20261128a" defer></script>
-    <script src="home.js?v=20261128a" defer></script>
-    <script src="chat-widget.js?v=20261128a" defer></script>
+    <script src="store-config.js?v=20261228a" defer></script>
+    <script src="i18n.js?v=20261228a" defer></script>
+    <script src="site.js?v=20261228a" defer></script>
+    <script src="home.js?v=20261228a" defer></script>
+    <script src="catalog-data.js?v=20261230a" defer></script>
+    <script src="catalog.js?v=20261230a" defer></script>
+    <script src="chat-widget.js?v=20261228a" defer></script>
 
 </body>
 </html>

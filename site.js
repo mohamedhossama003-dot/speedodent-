@@ -29,10 +29,9 @@ const navLinks = document.querySelector('.nav-links');
            ============================================================ */
         const SOCIAL_LINKS = [
             { id: 'facebook',  name: 'Facebook',  handle: '@speedodent',  url: 'https://www.facebook.com/share/1BscALm5SG/' },
-            { id: 'instagram', name: 'Instagram', handle: '@speedodent',  url: 'https://www.instagram.com/speedodent' },
-            { id: 'telegram',  name: 'Telegram',  handle: '@yourchannel',  url: 'https://t.me/yourchannel' },
-            { id: 'snapchat',  name: 'Snapchat',  handle: '@yourhandle',  url: 'https://snapchat.com/add/yourhandle' },
-            { id: 'tiktok',    name: 'TikTok',    handle: '@yourhandle',  url: 'https://tiktok.com/@yourhandle' }
+            { id: 'instagram', name: 'Instagram', handle: '@speedodent',  url: 'https://www.instagram.com/speedodent' }
+            /* Add Telegram / Snapchat / TikTok here once you have real links, e.g.:
+               { id: 'tiktok', name: 'TikTok', handle: '@speedodent', url: 'https://tiktok.com/@speedodent' } */
         ];
 
         const SOCIAL_ICONS = {

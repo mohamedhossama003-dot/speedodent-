@@ -156,12 +156,13 @@ function hasIntent(t){
 
 /* Pick the product the user is talking about, for a clean WhatsApp hand-off */
 const CATALOG = [
-  { ar:'أطقم الأسنان', en:'dental prosthetics / dentures', ar2:['طقم أسنان','أطقم اسنان','الأسنان',' dentures','prosthetic'] },
-  { ar:'أدوات الفحص',  en:'examination tools',      ar2:['فحص','exam','diagnostic'] },
-  { ar:'مستلزمات التخدير', en:'anesthesia supplies', ar2:['تخدير','anaesthesia','anesthesia',' anesthetic'] },
-  { ar:'أطقم جراحية',  en:'surgical kits',          ar2:['جراح','surgical','surgery'] },
-  { ar:'أدوات التجميل', en:'cosmetic tools',         ar2:['تجميل','cosmetic','estheti'] },
-  { ar:'مواد التعقيم',  en:'sterilization materials',ar2:['تعقيم','steril','disinfect'] }
+  { ar:'مواد الترميم (كمبوزيت، أمالجام، أسمنت، عزل، قوالب)', en:'restorative materials (composite, amalgam, cements, matrices)', ar2:['كمبوزيت','أمالجام','اسمنت','حشو','ترميم','قوالب','فاتون','composite','amalgam','cement','matrix','rubber dam'] },
+  { ar:'علاج الجذور (مبردات، جوتا بيرشا، مانع، أجهزة)', en:'endodontics (files, gutta percha, sealers, motors)', ar2:['جذور','مبرد','جوتا','مانع','قناة','endodontic','root canal','file','gutta','sealer','apex'] },
+  { ar:'التقويم (حاصرات، أسلاك، لاصق، ألجينات)', en:'orthodontics (brackets, wires, adhesives)', ar2:['تقويم','حاصرات','أسلاك','رباط','orthodontic','bracket','archwire','alginate'] },
+  { ar:'الزراعة (زرعات، دعامات، أطقم جراحية)', en:'dental implants (implants, abutments, surgical kits)', ar2:['زراعة','زرعة','دعامة',' implant','abutment'] },
+  { ar:'التعويضات (طبعات، أسمنت، تيجان، دليل ألوان)', en:'prosthetics (impressions, cements, crowns, shade guides)', ar2:['تعويضات','طبعة','تيجان','أطقم أسنان','لون','prosthe','impression','crown','shade','denture'] },
+  { ar:'الجراحة واللثة (شفرات، خيوط، طعوم، كلابات)', en:'perio & surgery (blades, sutures, grafts, forceps)', ar2:['جراح','لثة','خيوط','شفرة','طعم','خلع','surg','suture','blade','graft','forcep','perio'] },
+  { ar:'النظافة والتعقيم (أوتوكلاف، أشعة، توربينات، تخدير)', en:'hygiene & prevention (autoclaves, X-ray, handpieces, anesthesia)', ar2:['تعقيم','أوتوكلاف','أشعة','توربين','تخدير','مطهر','steril','autoclave','x-ray','turbine','handpiece','anesthesia','disinfect'] }
 ];
 
 function guessTopic(){
@@ -191,24 +192,34 @@ STORE INFORMATION
 - Shipping: ${CONFIG.STORE.shipping}
 - Email: ${CONFIG.STORE.email}
 
-PRODUCTS AND PRICES
-1. أطقم أسنان (Dental Prosthetics / Dentures) - starting from 500 EGP
-2. أدوات الفحص (Examination Tools) - starting from 150 EGP
-3. مستلزمات التخدير (Anesthesia Supplies) - starting from 200 EGP
-4. أطقم جراحية (Surgical Kits) - starting from 1200 EGP
-5. أدوات التجميل (Cosmetic Tools) - starting from 300 EGP
-6. مواد التعقيم (Sterilization Materials) - starting from 250 EGP
+PRODUCT CATEGORIES (see index.html for the full catalogue and product details)
+1. Restorative (الترميم): composites (e.g. OMNICHROMA, Tetric N-Ceram, Beautifil), amalgam capsules,
+   glass ionomer & cements, base liners, matrices & wedges, rubber dam.
+2. Endodontics (علاج الجذور): manual & rotary files, gutta percha, paper points, sealers, irrigants,
+   apex locators and endo motors.
+3. Orthodontics (التقويم): brackets, bonding adhesives, NiTi archwires, elastic O-ties, bands, alginate, pliers.
+4. Implant (الزراعة): dental implants, prosthetic abutments, surgical kits, drills and implant motors.
+5. Prosthetics (التعويضات): impression materials, permanent & temporary cements, temporary crowns,
+   posts, soft liners, shade guides and articulators.
+6. Perio & Surgery (الجراحة واللثة): scalpels & blades, sutures, haemostatic agents, perio packs,
+   bone grafts & membranes, curettes, extraction forceps and X-ray film.
+7. Hygiene & Prevention (النظافة والتعقيم): autoclaves, intraoral X-ray, turbines & handpieces,
+   ultrasonic scalers, lasers, compressors, local anesthesia, disinfectants and fluoride varnish.
+
+PRICING POLICY
+- No fixed prices are published on the website. Never quote or invent a price, discount or offer.
+- For any price or availability question, say that the exact price is confirmed on WhatsApp and
+  invite the customer to send the product name on WhatsApp.
 
 RULES
 1. Reply in the SAME language the user writes in (Arabic or English). Use Arabic if unclear.
 2. Be friendly, warm, concise and sales-oriented. 2-4 short sentences unless detail is asked for.
-3. Only answer questions about this store, its products, prices, hours, shipping and contact.
+3. Only answer questions about this store, its product categories, hours, shipping and contact.
    For anything unrelated, politely say you can only help with store questions and offer to help with products.
-4. Never invent products, discounts, offers or policies that are not listed above.
-   Prices are "starting from" - always say so.
+4. Never invent products, prices, discounts, offers or policies that are not listed above.
 5. End every reply with a short call to action, e.g. asking if they want to order, to chat on
    WhatsApp, or to browse products. Suggest the relevant product category when it fits.
-6. Use light markdown: **bold** for product names and prices, and short bullet lists for menus.
+6. Use light markdown: **bold** for product names or categories, and short bullet lists for menus.
 7. Keep it warm and human. Use at most one emoji per message.`;
 
 function buildContents(){

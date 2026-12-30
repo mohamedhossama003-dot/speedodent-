@@ -115,7 +115,7 @@
         's.notSet':        ' (link not set yet)',
 
         /* footer */
-        'footer.rights':   '\u00A9 2025 Speedo Dent - All rights reserved',
+        'footer.rights':   '\u00A9 2026 Speedo Dent - All rights reserved',
 
         /* aria */
         'aria.wa':         'Contact us on WhatsApp',
@@ -1384,7 +1384,7 @@
         's.notSet':        ' (اللينك لسه مش متضاف)',
 
         /* footer */
-        'footer.rights':   '\u00A9 2025 Speedo Dent - جميع الحقوق محفوظة',
+        'footer.rights':   '\u00A9 2026 Speedo Dent - جميع الحقوق محفوظة',
 
         /* aria */
         'aria.wa':         'تواصل معنا على واتساب',

@@ -772,15 +772,23 @@
 
         .catalog {
             display: grid;
-            gap: 18px;
+            gap: 12px;
         }
 
         /* ---- composite showcase: photo + name, "Know more" unfolds ---- */
-        .comp-row {
+        /* All product rows share one grid system so every card lines up
+           with the same width, media ratio and height in every section. */
+        .comp-row,
+        .amalgam-row,
+        .matrial-row,
+        .iso-row,
+        .mtrx-row,
+        .dam-row,
+        .cat-row {
             display: grid;
             grid-template-columns: repeat(4, minmax(0, 1fr));
             gap: 14px;
-            align-items: start;
+            align-items: stretch;
         }
 
         .comp-card {
@@ -794,6 +802,7 @@
         }
 
         .comp-card-media {
+            aspect-ratio: 4 / 3;
             border-radius: 14px;
             overflow: hidden;
             line-height: 0;
@@ -804,8 +813,7 @@
         .comp-card-media .card-photo {
             display: block;
             width: 100%;
-            height: auto;
-            aspect-ratio: 4 / 3;
+            height: 100%;
             object-fit: cover;
             cursor: default;
             border: none;
@@ -1114,7 +1122,13 @@
         }
 
         @media (max-width: 1080px) {
-            .comp-row {
+            .comp-row,
+            .amalgam-row,
+            .matrial-row,
+            .iso-row,
+            .mtrx-row,
+            .dam-row,
+            .cat-row {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
             }
 
@@ -1125,7 +1139,13 @@
         }
 
         @media (max-width: 640px) {
-            .comp-row {
+            .comp-row,
+            .amalgam-row,
+            .matrial-row,
+            .iso-row,
+            .mtrx-row,
+            .dam-row,
+            .cat-row {
                 grid-template-columns: 1fr;
             }
         }
@@ -1145,37 +1165,11 @@
             letter-spacing: 0.02em;
         }
 
-        .amalgam-row {
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 14px;
-            align-items: start;
-        }
-
-        /* the flyers are 16:9-ish, so keep their own ratio instead of the
-           square-ish 4/3 used by the composite photos (all four are equal
-           after normalising amalgam-2.jpg, so every closed card matches). */
-        .amalgam-row .comp-card-media .card-photo {
-            aspect-ratio: 1376 / 768;
-        }
-
         .comp-details p.amalgam-origin {
             font-size: 0.8rem;
             line-height: 1.6;
             color: var(--muted);
             margin-bottom: 16px;
-        }
-
-        @media (max-width: 1080px) {
-            .amalgam-row {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-        }
-
-        @media (max-width: 640px) {
-            .amalgam-row {
-                grid-template-columns: 1fr;
-            }
         }
 
         /* ---- matrial band: glass ionomer / cements / bonding cards under the
@@ -1199,35 +1193,125 @@
             letter-spacing: 0.02em;
         }
 
-        .matrial-row,
-        .iso-row,
-        .mtrx-row,
-        .dam-row {
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 14px;
-            align-items: start;
+        /* ---- Endodontics hero: rotating background of the endo product photos ---- */
+        .endo-hero {
+            position: relative;
+            overflow: hidden;
+            border-radius: 16px;
+            min-height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: -8px -0 8px;
+            background: #1a1d22;
+            isolation: isolate;
         }
-
-        /* the crop generator already pads every photo to exactly 4:3, which is
-           the default card-photo ratio, so the whole product stays visible. */
-
-        @media (max-width: 1080px) {
-            .matrial-row,
-            .iso-row,
-            .mtrx-row,
-            .dam-row {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
+        .endo-hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
         }
-
+        .endo-hero-slide {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transform: scale(1.04);
+            transition: opacity 900ms ease, transform 4200ms ease;
+            will-change: opacity, transform;
+        }
+        .endo-hero-slide.is-active {
+            opacity: 1;
+            transform: scale(1);
+        }
+        .endo-hero-bg::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(18, 20, 24, 0.52) 0%, rgba(18, 20, 24, 0.72) 100%);
+        }
+        .endo-hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 34px 24px;
+            max-width: 680px;
+        }
+        .endo-hero .product-icon {
+            background: rgba(255,255,255,0.12);
+            box-shadow: inset 0 0 0 1px rgba(255,255,255,0.18);
+            color: #f1f2f4;
+        }
+        .endo-hero .product-icon svg {
+            color: #f1f2f4;
+        }
+        .endo-hero h3 {
+            color: #f5f6f8;
+            font-size: 1.7rem;
+        }
+        .endo-hero p {
+            color: rgba(245,246,248,0.88);
+            margin-bottom: 18px;
+        }
+        .endo-hero .price {
+            background: rgba(255,255,255,0.14);
+            color: #f5f6f8;
+            border: 1px solid rgba(255,255,255,0.22);
+        }
         @media (max-width: 640px) {
-            .matrial-row,
-            .iso-row,
-            .mtrx-row,
-            .dam-row {
-                grid-template-columns: 1fr;
-            }
+            .endo-hero { min-height: 180px; }
+            .endo-hero-content { padding: 26px 16px; }
+            .endo-hero h3 { font-size: 1.4rem; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .endo-hero-slide { transition: opacity 200ms ease; transform: none; }
+            .endo-hero-slide.is-active { transform: none; }
+        }
+
+        /* ---- generated category bands (catalog.js / catalog-data.js) ----
+           The six remaining categories share the .comp-card system, with an
+           illustrated icon panel in place of a product photo. ---- */
+        .cat-band {
+            display: grid;
+            gap: 12px;
+        }
+
+        .cat-band-title {
+            margin: 8px 0 0;
+            font-size: 1.05rem;
+            letter-spacing: 0.02em;
+            color: var(--dark);
+        }
+
+        .comp-art {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            height: 100%;
+            padding: 14px;
+            background:
+                radial-gradient(circle at 50% 32%, rgba(199, 203, 209, 0.14), transparent 62%),
+                linear-gradient(145deg, var(--primary-soft), var(--surface-soft));
+        }
+
+        .comp-art svg {
+            width: 56px;
+            height: 56px;
+            color: var(--primary);
+            opacity: 0.85;
+        }
+
+        .comp-art-sub {
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            text-align: center;
+            color: var(--muted);
+            line-height: 1.4;
         }
 
         @media (max-width: 768px) {

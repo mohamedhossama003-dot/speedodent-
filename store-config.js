@@ -18,13 +18,13 @@ window.CONFIG = {
 
   // 3) Your store details
   STORE: {
-    name: 'speedo chat',
+    name: 'Speedo Dent',
     location: 'Alexandria, Egypt',
     phone: '+20 104 093 1823',
     whatsapp: '201040931823',          // digits only, no +
     hours: 'Saturday to Thursday, 10 AM - 9 PM',
     shipping: 'All of Egypt, 2-4 days',
-    email: 'info@dentalstore.com'
+    email: 'info@speedodent.com'
   },
 
   WELCOME_AR: 'أهلاً 👋 أنا مساعد speedo chat الذكي. كيف أقدر أساعدك النهاردة؟',
